@@ -38,7 +38,7 @@ simpleRegression.data <- tibble(
 * `pain = 7 - scale(vo2peak)[,1] + rnorm(n, mean = 0, sd = 1)`: This line generates a set of 15 random numbers following a normal distribution. To ensure we have a negative relationship between both variables, we subtracted the Z-score of each VO<sub>2</sub>peak value from 7 (because why not 7 😊). To avoid a perfect relationship between both variable, we introduced random noise by adding some random value to our pain value using `rnorm(n, mean = 0, sd = 1)`.
 </details>
 
-## And now, let's find that optimal line 📉
+## What's the optimal line? 📉
 
 The method for finding the ✨ideal✨ line in linear regression is elegantly straightforward: we aim for the line that lies closest to all observed data points. This optimal fit is achieved by minimizing what are known as residuals, which represent the error of our model, namely the discrepancy between the predicted values on the regression line and the actual observations. In essence, we seek to minimize the red lines depicted in <b><u>Fig 1</b></u>. However, there's a catch. Residuals are calculated using $\epsilon_i = \hat{y}_i - y_i$, where $\epsilon_i$ represents the residual for the $i^{th}$ observation, $\hat{y}_i is our predicted value (i.e., the value on the line), and $y_i$ is our observed value. Since some observations will be above and others below the line, simply summing the residuals would lead to positive and negative values cancelling each other out -- in fact, the sum of all residuals is usually **zero**! Squaring the residuals ensures that all values are positive (since $x^2\ge0), thus avoiding any cancellation. Therefore, what we truly aim to minimize is the sum of squared residuals, also known as the sum of squares error $SS_e$. 
 
