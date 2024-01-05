@@ -44,7 +44,7 @@ The method to find the ✨best✨ line is quite simple: we simply want the line 
 
 $$ SS_{e} = \sum_{i=1}^{n} (\hat{y}_i - y_i)^2 $$
 
-This formula simply means that we are calculating the residuals for each observation and squaring them before adding them up. The SS<sub>e</sub> represents the error of our model. In other words, it is a measure of the _noise_, or random unsystematic variation, that is not captured by our model. We could also say that the SS<sub>e</sub> reflects how _badly_ our model, i.e., the line, predicts our data. While we usually want a precise model, we should remember that there will always be a degree of variability in our model. Having no errors would be highly suspicious. Above all, it would also indicate a problem of overfitting, where our model is fine-tuned to our data to a point where it becomes nearly useless in the real world.
+This formula simply means that we are calculating the residuals for each observation and squaring them before adding them up. The SS<sub>e</sub> represents the error of our model. In other words, it is a measure of the _noise_, or random unsystematic variation, that is not captured by our model. We could also say that the SS<sub>e</sub> reflects how _badly_ our model, i.e., the line, predicts our data. While we usually want a precise model, we should remember that there will always be a degree of variability in our data. Having no errors would be highly suspicious. Above all, it would also indicate a problem of overfitting, where our model is fine-tuned to our data to a point where it becomes nearly useless in the real world.
 
 <details><summary> 🎨 <u><b>Fig 1<b/></u>  Vizualisation of the residuals.</summary>
 
