@@ -37,3 +37,6 @@ simpleRegression.data <- tibble(
 
 * `pain = 7 - scale(vo2peak)[,1] + rnorm(n, mean = 0, sd = 1)`: This line generates a set of 15 random numbers following a normal distribution. To ensure we have a negative relationship between both variables, we subtracted the Z-score of each VO<sub>2</sub>peak value from 7 (because why not 7 😊). To avoid a perfect relationship between both variable, we introduced random noise by adding some random value to our pain value using `rnorm(n, mean = 0, sd = 1)`.
 </details>
+
+Here is a graph of the data we simulated. As expected, we notice that people with a low VO<sub>2</sub>peak experienced the highest levels of pain.
+![](https://github.com/MaximeBergevin/StatsUnboxed/blob/main/General%20Linear%20Model/Figures/plot_regression.tiff)
