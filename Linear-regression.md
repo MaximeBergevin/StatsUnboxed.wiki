@@ -38,4 +38,15 @@ simpleRegression.data <- tibble(
 * `pain = 7 - scale(vo2peak)[,1] + rnorm(n, mean = 0, sd = 1)`: This line generates a set of 15 random numbers following a normal distribution. To ensure we have a negative relationship between both variables, we subtracted the Z-score of each VO<sub>2</sub>peak value from 7 (because why not 7 😊). To avoid a perfect relationship between both variable, we introduced random noise by adding some random value to our pain value using `rnorm(n, mean = 0, sd = 1)`.
 </details>
 
+## And now, let's find that optimal line 📉
 
+The method to find the ✨best✨ line is quite simple: we simply want the line that is closest to all the observations. We achieve that by minimizing what we call the **residuals**. The residuals represent the _error_ of our model (i.e., the <u>regression line</u>). In other words, we are trying to minimize 
+
+<details><summary> 🎨 Vizualisation of the residuals.</summary>
+
+* **Blue triangles** represent the observation (i.e., what we measured).
+* **Red lines** represent the residuals (i.e., the difference between the predicted values on the line and the observations).
+* As expected, we also notice that the higher someone VO<sub>2</sub>peak is, the lower his experienced pain will be.
+
+![Figure 1. Residuals](https://github.com/MaximeBergevin/StatsUnboxed/blob/a95f405fefbb374b01d8446360d35e24dc16e0d5/General%20Linear%20Model/Figures/plot_regression-residuals.png)
+</details>
