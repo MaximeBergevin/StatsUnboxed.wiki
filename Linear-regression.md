@@ -9,3 +9,23 @@ Simple linear regression is a powerful statistical method that allows us to expl
 Our objective is to apply and ✨**understand**✨ simple linear regression to a simulated dataset using R -- a versatile tool for statistical computing and graphics. Imagine we collected data on two key variables from 15 participants. The first variable is the VO<sub>2</sub>peak, which measures the maximum rate of oxygen consumption during incremental exercise and is a robust indicator of an individual's cardiovascular fitness. The second is the level of pain experienced when a thermal probe set at 45°C is applied to the forearm, which serves as a subjective measure of pain sensitivity. We aim to ascertain if there's a discernible trend indicating that an individual's cardiovascular fitness level, as measured by VO<sub>2</sub>peak, is associated with their perceived pain level in response to the thermal probe. If a significant relationship is found, it could provide insights into how physiological factors like fitness influence the perception of pain, potentially informing approaches in physical therapy and rehabilitation. 
 
 Using R's robust suite of functions, we will plot our data, fit a regression line, and analyze the results to understand the nature of the relationship between VO<sub>2</sub>peak and pain levels. We'll examine the slope of the line to determine if there is a <u>positive</u> or <u>negative</u> correlation. This analysis will not only reveal any trends in our data but also demonstrate the utility of simple linear regression in investigating correlations between variables in the realm of health and exercise science.
+
+### Let's simulate the data 🎲
+R includes a suite of powerful random number generation (RNG) tools to generate data. In our case, we need to generate 1) **VO<sub>2</sub>peak** and **pain level** data. Here is how we can proceed.
+
+```r
+set.seed(42)
+set.seed(42)
+n <- 15 # Number of participants
+# A tibble is a type of able used in R. They are similar to data frames.
+simpleRegression.data <- tibble(
+  # Set subject's unique ID from 1 to 15.
+  id = 1:n,
+  # Generate a set of 15 random numbers following a normal distribution with a
+  # mean of 35 and a standard deviation of 10 (arbitrary values).
+  vo2peak = rnorm(n, mean = 35, sd = 10),
+  # Generate a set of 15 random numbers following a normal distribution that will
+  # be negatively related to vo2peak
+  pain = 7 - scale(vo2peak)[,1] + rnorm(n, mean = 0, sd = 1)
+)
+)
