@@ -15,7 +15,6 @@ R includes a suite of powerful random number generation (RNG) tools to generate 
 
 ```r
 set.seed(42)
-set.seed(42)
 n <- 15 # Number of participants
 # A tibble is a type of able used in R. They are similar to data frames.
 simpleRegression.data <- tibble(
@@ -27,5 +26,4 @@ simpleRegression.data <- tibble(
   # Generate a set of 15 random numbers following a normal distribution that will
   # be negatively related to vo2peak
   pain = 7 - scale(vo2peak)[,1] + rnorm(n, mean = 0, sd = 1)
-)
 )
