@@ -40,13 +40,21 @@ simpleRegression.data <- tibble(
 
 ## And now, let's find that optimal line 📉
 
-The method to find the ✨best✨ line is quite simple: we simply want the line that is closest to all the observations. We achieve that by minimizing what we call the **residuals**. The residuals represent the _error_ of our model (i.e., the <u>regression line</u>). In other words, we are trying to minimize 
+The method to find the ✨best✨ line is quite simple: we simply want the line that is closest to all the observations. We achieve that by minimizing what we call the **residuals**. The residuals represent the _error_ of our model (i.e., the <u>regression line</u>). In other words, we are trying to minimize the red lines in <u>**Fig 1**</u>. Except, there is an issue... The residuals are calculated using $\epsilon_i = \hat{y}_i - y_i$, where $\epsilon_i$ represent the residual for observation $i$, $\hat{y}$ our predicted value (i.e., the line) and $y_i$ our observed value. Because some observations will be above and others below the line, we will be adding up positive and negative numbers. They will end up cancelling each other out (and in fact, the sum of all residuals is usually zero!). A neat way to eliminate this issue is by squaring the residuals before adding them up. Since a square can only be positive (e.g., $-2\times-2=4$), they will not cancel each other out. What we are trying to minimize is thus the sum of squared residuals, also called sum of squares error (SS<sub>e</sub>).
 
-<details><summary> 🎨 Vizualisation of the residuals.</summary>
+$$ SS_{e} = \sum_{i=1}^{n} (\hat{y}_i - y_i)^2 $$
+
+This formula simply means that we are calculating the residuals for each observation and squaring them before adding them up. The SS<sub>e</sub> represents the error of our model. In other words, it is a measure of the _noise_, or random unsystematic variation, that is not captured by our model. We could also say that the SS<sub>e</sub> reflects how _badly_ our model, i.e., the line, predicts our data. While we usually want a precise model, we should remember that there will always be a degree of variability in our model. Having no errors would be highly suspicious. Above all, it would also indicate a problem of overfitting, where our model is fine-tuned to our data to a point where it becomes nearly useless in the real world.
+
+<details><summary> 🎨 <u><b>Fig 1<b/></u>  Vizualisation of the residuals.</summary>
 
 * **Blue triangles** represent the observation (i.e., what we measured).
 * **Red lines** represent the residuals (i.e., the difference between the predicted values on the line and the observations).
-* As expected, we also notice that the higher someone VO<sub>2</sub>peak is, the lower his experienced pain will be.
+* As expected, we also notice that the higher someone's VO<sub>2</sub>peak is, the lower his experienced pain will be.
 
 ![Figure 1. Residuals](https://github.com/MaximeBergevin/StatsUnboxed/blob/a95f405fefbb374b01d8446360d35e24dc16e0d5/General%20Linear%20Model/Figures/plot_regression-residuals.png)
 </details>
+
+### Optimisation method 🤖
+
+Now that we have defined what residuals
