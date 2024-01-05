@@ -10,7 +10,7 @@ Our objective is to apply and ✨**understand**✨ simple linear regression to a
 
 Using R's robust suite of functions, we will plot our data, fit a regression line, and analyze the results to understand the nature of the relationship between VO<sub>2</sub>peak and pain levels. We'll examine the slope of the line to determine if there is a <u>positive</u> or <u>negative</u> correlation. This analysis will not only reveal any trends in our data but also demonstrate the utility of simple linear regression in investigating correlations between variables in the realm of health and exercise science.
 
-### Let's simulate the data 🎲
+## Let's simulate the data 🎲
 R includes a suite of powerful random number generation (RNG) tools to generate data. In our case, we need to generate 1) **VO<sub>2</sub>peak** and 2) **pain level** data. To reflect what we would expect in real life, we need to ensure we have a negative relationship between both variables. In other words, we want to simulate data showing that pain level decreases as VO<sub>2</sub>peak increases. Here is how we can proceed.
 
 ```r
@@ -38,5 +38,4 @@ simpleRegression.data <- tibble(
 * `pain = 7 - scale(vo2peak)[,1] + rnorm(n, mean = 0, sd = 1)`: This line generates a set of 15 random numbers following a normal distribution. To ensure we have a negative relationship between both variables, we subtracted the Z-score of each VO<sub>2</sub>peak value from 7 (because why not 7 😊). To avoid a perfect relationship between both variable, we introduced random noise by adding some random value to our pain value using `rnorm(n, mean = 0, sd = 1)`.
 </details>
 
-Here is a graph of the data we simulated. As expected, we notice that people with a low VO<sub>2</sub>peak experienced the highest levels of pain.
-![](https://github.com/MaximeBergevin/StatsUnboxed/blob/main/General%20Linear%20Model/Figures/plot_regression.tiff)
+
