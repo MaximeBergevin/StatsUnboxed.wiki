@@ -11,7 +11,7 @@ Our objective is to apply and ✨**understand**✨ simple linear regression to a
 Using R's robust suite of functions, we will plot our data, fit a regression line, and analyze the results to understand the nature of the relationship between VO<sub>2</sub>peak and pain levels. We'll examine the slope of the line to determine if there is a <u>positive</u> or <u>negative</u> correlation. This analysis will not only reveal any trends in our data but also demonstrate the utility of simple linear regression in investigating correlations between variables in the realm of health and exercise science.
 
 ### Let's simulate the data 🎲
-R includes a suite of powerful random number generation (RNG) tools to generate data. In our case, we need to generate 1) **VO<sub>2</sub>peak** and **pain level** data. Here is how we can proceed.
+R includes a suite of powerful random number generation (RNG) tools to generate data. In our case, we need to generate 1) **VO<sub>2</sub>peak** and 2) **pain level** data. To reflect what we would expect in real life, we need to ensure we have a negative relationship between both variables. In other words, we want to simulate data showing that pain level decreases as VO<sub>2</sub>peak increases. Here is how we can proceed.
 
 ```r
 set.seed(42)
@@ -27,3 +27,13 @@ simpleRegression.data <- tibble(
   # be negatively related to vo2peak
   pain = 7 - scale(vo2peak)[,1] + rnorm(n, mean = 0, sd = 1)
 )
+```
+<details>
+<summary>Code explanation </summary>
+
+* `set.seed(42)`: This line controls the random number generator pattern. <u>Always</u> running this line before generating data ensures our example is reproducible. The value 42 was arbitrarily chosen and could have been any other number.
+
+* `vo2peak = rnorm(n, mean = 35, sd = 10)`: This line generates a set of 15 random numbers following a normal distribution (`rnorm` means _random normal_). Our distribution will have a mean of 35 and a standard deviation of 10. These values were arbitrarily chosen, but reflect plausible data.
+
+* `pain = 7 - scale(vo2peak)[,1] + rnorm(n, mean = 0, sd = 1)`: This line generates a set of 15 random numbers following a normal distribution. To ensure we have a negative relationship between both variables, we subtracted the Z-score of each VO<sub>2</sub>peak value from 7 (because why not 7 😊). To avoid a perfect relationship between both variable, we introduced random noise by adding some random value to our pain value using `rnorm(n, mean = 0, sd = 1)`.
+</details>
